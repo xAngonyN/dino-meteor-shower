@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dino Runner - Asteroids</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff4500">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="score-board">SCORE: <span id="score">0</span></div>
+        <div id="warning-msg" class="hidden">⚠️ PELIGRO INMINENTE ⚠️</div>
+        <div id="shield-bar-container" class="hidden">
+            <div id="shield-bar"></div>
+        </div>
+        <div id="game-over-screen" class="hidden">
+            <h2>GAME OVER</h2>
+            <p>Score: <span id="final-score">0</span></p>
+            <button id="restart-btn">RESTART</button>
+        </div>
+        <div id="start-screen">
+            <h2>DINO RUNNER</h2>
+            <p>Presiona ESPACIO para saltar los asteroides</p>
+            <button id="start-btn">START</button>
+        </div>
+        <div class="clouds"></div>
+        <div class="mountains"></div>
+        <div class="trees"></div>
+        <div id="player" class="player">🦖</div>
+        <div id="ground" class="ground"></div>
+        
+        <!-- Controles Móviles -->
+        <div id="mobile-controls">
+            <button id="btn-left" class="mobile-btn">⬅️</button>
+            <button id="btn-jump" class="mobile-btn">🚀</button>
+            <button id="btn-right" class="mobile-btn">➡️</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

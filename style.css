@@ -1,0 +1,404 @@
+:root {
+    --bg-color: #87CEEB; /* Cielo azul */
+    --text-color: #333333;
+    --ground-color: #5D4037; /* Detalles marrones oscuros */
+    --ground-base: #8D6E63; /* Suelo marrón */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    width: 800px;
+    height: 400px;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    border-bottom: 2px solid var(--ground-color);
+    transition: background-color 1s ease;
+}
+
+.game-container.meteor-shower {
+    background-color: #e57373; /* Cielo rojizo de peligro */
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40px;
+    background-color: var(--ground-base);
+    background-image: radial-gradient(circle, var(--ground-color) 2px, transparent 2px);
+    background-size: 50px 40px;
+    background-position: 0 0;
+    border-top: 2px solid var(--ground-color);
+    z-index: 2;
+}
+
+.trees {
+    position: absolute;
+    bottom: 40px;
+    width: 200%;
+    height: 60px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="60"><text x="50" y="50" font-size="35">🌲</text><text x="350" y="45" font-size="25">🌳</text><text x="500" y="48" font-size="30">🌲</text></svg>');
+    background-repeat: repeat-x;
+    background-size: 600px 60px;
+    z-index: 1;
+}
+
+.clouds {
+    position: absolute;
+    top: 20px;
+    width: 200%;
+    height: 150px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150'%3E%3Cpath d='M 50,80 a 20,20 0 0,1 15,-18 a 30,30 0 0,1 55,0 a 25,25 0 0,1 25,20 a 15,15 0 0,1 -10,28 l -85,0 a 15,15 0 0,1 0,-30 z' fill='%23FFFFFF' opacity='0.7' /%3E%3Cpath d='M 250,60 a 25,25 0 0,1 20,-22 a 40,40 0 0,1 70,-5 a 30,30 0 0,1 35,25 a 20,20 0 0,1 -15,35 l -110,0 a 20,20 0 0,1 0,-33 z' fill='%23FFFFFF' opacity='0.5' /%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 400px 150px;
+    z-index: 0;
+}
+
+.game-container.meteor-shower .clouds {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150'%3E%3Cpath d='M 50,80 a 20,20 0 0,1 15,-18 a 30,30 0 0,1 55,0 a 25,25 0 0,1 25,20 a 15,15 0 0,1 -10,28 l -85,0 a 15,15 0 0,1 0,-30 z' fill='%23222222' opacity='0.8' /%3E%3Cpath d='M 250,60 a 25,25 0 0,1 20,-22 a 40,40 0 0,1 70,-5 a 30,30 0 0,1 35,25 a 20,20 0 0,1 -15,35 l -110,0 a 20,20 0 0,1 0,-33 z' fill='%23111111' opacity='0.9' /%3E%3C/svg%3E");
+    animation: moveBackground 15s linear infinite;
+}
+
+.mountains {
+    position: absolute;
+    bottom: 40px;
+    width: 200%;
+    height: 200px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'%3E%3Cpath d='M0,200 L100,80 L200,140 L350,40 L450,110 L600,20 L750,120 L850,50 L1000,200 Z' fill='%2370605A' /%3E%3Cpath d='M0,200 L150,110 L280,160 L400,90 L550,150 L700,60 L850,140 L1000,200 Z' fill='%235A4B46' /%3E%3Cpath d='M100,80 L120,95 L100,105 L80,95 Z M350,40 L370,60 L360,70 L340,65 L330,55 Z M600,20 L625,45 L615,55 L590,50 L580,40 Z M850,50 L870,70 L860,80 L840,75 L830,65 Z' fill='%23FFFFFF' opacity='0.8' /%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 1000px 200px;
+    z-index: 0;
+}
+
+.game-container.meteor-shower .mountains {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'%3E%3Cpath d='M0,200 L100,80 L200,140 L350,40 L450,110 L600,20 L750,120 L850,50 L1000,200 Z' fill='%232B1B1B' /%3E%3Cpath d='M350,40 L335,70 L345,100 L330,130' stroke='%23FF4500' stroke-width='5' fill='none' stroke-linecap='round' /%3E%3Cpath d='M600,20 L585,60 L605,100 L590,140' stroke='%23FF0000' stroke-width='7' fill='none' stroke-linecap='round' /%3E%3Cpath d='M850,50 L835,80 L845,110' stroke='%23FF8C00' stroke-width='5' fill='none' stroke-linecap='round' /%3E%3Ccircle cx='350' cy='40' r='8' fill='%23FF4500' /%3E%3Ccircle cx='600' cy='20' r='10' fill='%23FF0000' /%3E%3Ccircle cx='850' cy='50' r='8' fill='%23FF8C00' /%3E%3C/svg%3E");
+    filter: drop-shadow(0 0 10px rgba(255, 69, 0, 0.5));
+}
+
+.game-container.running .trees {
+    animation: moveTrees 4s linear infinite; /* Aún más lento */
+}
+
+.game-container.running .clouds {
+    animation: moveClouds 20s linear infinite;
+}
+
+.game-container.running .mountains {
+    animation: moveMountains 15s linear infinite;
+}
+
+@keyframes moveTrees {
+    from { transform: translateX(0); }
+    to { transform: translateX(-600px); }
+}
+
+@keyframes moveClouds {
+    from { transform: translateX(0); }
+    to { transform: translateX(-400px); }
+}
+
+@keyframes moveMountains {
+    from { transform: translateX(0); }
+    to { transform: translateX(-800px); }
+}
+
+.game-container.running .ground {
+    animation: moveGround 1.2s linear infinite; /* Desplazamiento muy lento */
+}
+
+@keyframes moveGround {
+    from { background-position: 0 0; }
+    to { background-position: -50px 0; }
+}
+
+.player {
+    position: absolute;
+    bottom: 40px;
+    left: 50px;
+    width: 44px;
+    height: 44px;
+    font-size: 40px;
+    line-height: 44px;
+    text-align: center;
+    z-index: 3;
+    --dir: -1;
+    transform: scaleX(var(--dir)); 
+}
+
+.game-container.running .player:not(.jumping) {
+    animation: runAnim 0.3s infinite;
+}
+
+.game-container.meteor-shower.running .player:not(.jumping) {
+    animation: runAnim 0.15s infinite; /* Corre de pánico */
+}
+
+.player.jumping {
+    transform: scaleX(var(--dir)) rotate(calc(var(--dir) * -15deg)) !important;
+}
+
+@keyframes runAnim {
+    0% { transform: scaleX(var(--dir)) translateY(0) rotate(0deg); }
+    25% { transform: scaleX(var(--dir)) translateY(-5px) rotate(calc(var(--dir) * -5deg)); }
+    50% { transform: scaleX(var(--dir)) translateY(0) rotate(0deg); }
+    75% { transform: scaleX(var(--dir)) translateY(-5px) rotate(calc(var(--dir) * 5deg)); }
+    100% { transform: scaleX(var(--dir)) translateY(0) rotate(0deg); }
+}
+
+.obstacle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    font-size: 36px;
+    line-height: 40px;
+    text-align: center;
+    z-index: 3;
+}
+
+.obstacle.straight-meteor {
+    transform: rotate(-45deg);
+}
+
+.score-board {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 16px;
+    color: var(--text-color);
+    z-index: 10;
+}
+
+#start-screen, #game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(247, 247, 247, 0.9);
+    z-index: 20;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h2 {
+    font-size: 28px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+p {
+    font-size: 12px;
+    margin-bottom: 30px;
+    color: var(--text-color);
+    line-height: 1.5;
+    text-align: center;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 16px;
+    font-family: 'Press Start 2P', monospace;
+    color: var(--bg-color);
+    background-color: var(--text-color);
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #000;
+}
+
+@media (max-width: 850px) {
+    .game-container {
+        width: 100%;
+        height: 100vh;
+    }
+}
+
+.game-container.slow-mo {
+    filter: hue-rotate(-30deg) saturate(1.5) brightness(0.9);
+    transition: filter 0.5s;
+}
+
+.obstacle.clock-powerup {
+    animation: floatDown 2s ease-in-out infinite alternate;
+}
+
+/* Controles Móviles */
+#mobile-controls {
+    display: none; /* Oculto en PC */
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    justify-content: space-around;
+    padding: 0 10px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.mobile-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+}
+
+.mobile-btn:active {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0.9);
+}
+
+@media (max-width: 850px) {
+    #mobile-controls {
+        display: flex;
+    }
+}
+
+/* ZONA NOCTURNA (1000+ Puntos) */
+.game-container.night-zone {
+    background: linear-gradient(to bottom, #020208, #0a0a20, #151540);
+    transition: background 2s ease;
+}
+
+/* Relámpagos */
+.game-container.night-zone::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+    animation: lightningFlash 7s infinite;
+}
+
+@keyframes lightningFlash {
+    0%, 90%, 100% { opacity: 0; }
+    92% { opacity: 0.4; }
+    93% { opacity: 0; }
+    94% { opacity: 0.6; }
+    95% { opacity: 0; }
+}
+
+.game-container.night-zone .clouds {
+    filter: brightness(0.2) grayscale(0.5);
+}
+
+.game-container.night-zone .mountains {
+    filter: brightness(0.8) drop-shadow(0 0 15px rgba(255, 0, 0, 0.4));
+}
+
+/* Meteoritos de Fuego */
+.game-container.night-zone .obstacle {
+    text-shadow: 0 0 8px #ff4500, 0 0 15px #ff0000, 0 0 25px rgba(255, 69, 0, 0.6);
+    filter: drop-shadow(0 0 5px #ff4500);
+}
+
+.game-container.night-zone .ground {
+    background-color: #1a1a1a;
+    border-top: 2px solid #330000;
+}
+
+/* Potenciador Estrella x2 */
+.score-board.double-points {
+    color: #ffd700;
+    text-shadow: 0 0 15px #ffd700, 0 0 5px #ffffff;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+.score-board.double-points::after {
+    content: ' x2';
+    font-size: 0.8em;
+    vertical-align: top;
+}
+
+/* Potenciador Deflector */
+.player.deflecting {
+    filter: drop-shadow(0 0 15px #00ffff) drop-shadow(0 0 5px #ffffff) scaleX(var(--dir));
+    transition: filter 0.3s ease;
+}
+
+/* Barra de Escudo */
+#shield-bar-container {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #00f2ff;
+    z-index: 10;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#shield-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #00f2ff, #0077ff);
+    transition: width 0.3s ease;
+}
+
+/* Efecto de Escudo en el Jugador */
+.player.shielded {
+    filter: drop-shadow(0 0 10px #00f2ff) drop-shadow(0 0 5px #00f2ff);
+}
+
+.player.shielded::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 2px solid rgba(0, 242, 255, 0.5);
+    border-radius: 50%;
+    animation: pulseShield 1s infinite alternate;
+}
+
+@keyframes pulseShield {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.2); opacity: 0.2; }
+}
